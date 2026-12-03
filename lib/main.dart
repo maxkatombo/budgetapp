@@ -1,10 +1,15 @@
 import 'package:budgetapp/auth/presentation/login.dart';
+import 'package:budgetapp/onboarding/presentation/onboarding_page.dart';
 import 'package:budgetapp/utils/constants/colors.dart';
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-
-void main() {
-  runApp(const MyApp());
+Future<void> main() async {
+  await Supabase.initialize(
+    url: 'https://xmyebngurkifkpjimkij.supabase.co',
+    publishableKey: 'sb_publishable_sGBOA0LRgdzplpxTSh3OZw_IMGe6P21',
+  );
+  runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -34,7 +39,7 @@ class MyApp extends StatelessWidget {
         // tested with just a hot reload.
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const Login(),
+      home: const OnboardingScreen(),
     );
   }
 }

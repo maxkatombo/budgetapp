@@ -1,4 +1,6 @@
 import 'package:budgetapp/analysis/presentation/analysis.dart';
+import 'package:budgetapp/categories/presentation/categories.dart';
+import 'package:budgetapp/profile/presentation/profile.dart';
 import 'package:budgetapp/transactions/presentation/transactions.dart';
 import 'package:budgetapp/utils/constants/colors.dart';
 import 'package:flutter/material.dart';
@@ -622,11 +624,21 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
               label: "Transactions",
             ),
             BottomNavigationBarItem(
-              icon: GestureDetector(onTap: ()=>Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context)=>Cate)),child: SvgPicture.asset("assets/icons/categorieswhite.svg")),
+              icon: GestureDetector(
+                onTap: () => Navigator.of(context).pushReplacement(
+                  MaterialPageRoute(builder: (context) => Categories()),
+                ),
+                child: SvgPicture.asset("assets/icons/categorieswhite.svg"),
+              ),
               label: "Categories",
             ),
             BottomNavigationBarItem(
-              icon: SvgPicture.asset("assets/icons/profilewhite.svg"),
+              icon: GestureDetector(
+                onTap: () => Navigator.of(context).pushReplacement(
+                  MaterialPageRoute(builder: (context) => Profile()),
+                ),
+                child: SvgPicture.asset("assets/icons/profilewhite.svg"),
+              ),
               label: "Profile",
             ),
           ],
